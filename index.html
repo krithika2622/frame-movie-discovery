@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SCREENX — Sign In to Curated Cinema</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="auth-body">
+
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <div class="auth-bg">
+    <div class="auth-bg-overlay"></div>
+  </div>
+
+  <header class="auth-header">
+    <a href="index.html" class="brand-logo">
+      <span class="logo-bracket">[</span>SCREENX<span class="logo-bracket">]</span>
+    </a>
+    <span class="auth-edition-tag">CURATED CINEMA DISCOVERY</span>
+  </header>
+
+  <main class="auth-wrapper">
+    <div class="auth-card">
+      <div class="auth-card-header">
+        <span class="section-subtitle">MEMBERS ACCESS</span>
+        <h1 id="auth-heading" class="auth-title">Welcome Back</h1>
+        <p id="auth-subtext" class="auth-subtitle">
+          Sign in to access your personal watchlist and curated recommendations.
+        </p>
+      </div>
+
+      <div class="auth-tabs">
+        <button type="button" id="tab-login" class="auth-tab active">Sign In</button>
+        <button type="button" id="tab-signup" class="auth-tab">Create Account</button>
+      </div>
+
+      <form id="auth-form" class="auth-form" novalidate>
+        <div id="name-field-group" class="form-group hidden">
+          <label for="auth-name">Full Name</label>
+          <div class="input-box">
+            <i class="fa-regular fa-user"></i>
+            <input
+              type="text"
+              id="auth-name"
+              placeholder="Enter your name"
+              autocomplete="name"
+            />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="auth-email">Email Address</label>
+          <div class="input-box">
+            <i class="fa-regular fa-envelope"></i>
+            <input
+              type="email"
+              id="auth-email"
+              placeholder="cinephile@frame.io"
+              required
+              autocomplete="email"
+            />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="auth-password">Password</label>
+          <div class="input-box">
+            <i class="fa-solid fa-lock"></i>
+            <input
+              type="password"
+              id="auth-password"
+              placeholder="Minimum 4 characters"
+              required
+              autocomplete="current-password"
+            />
+            <button
+              type="button"
+              id="toggle-password"
+              class="toggle-pw-btn"
+              aria-label="Show or hide password"
+            >
+              <i class="fa-regular fa-eye"></i>
+            </button>
+          </div>
+        </div>
+
+        <p id="auth-error" class="auth-error hidden"></p>
+
+        <button type="submit" id="auth-submit-btn" class="btn btn-gold btn-full">
+          <i class="fa-solid fa-film"></i> Enter Screening Room
+        </button>
+      </form>
+
+      <div class="auth-divider">
+        <span>OR QUICK PREVIEW</span>
+      </div>
+
+      <button type="button" id="demo-login-btn" class="btn btn-glass btn-full">
+        <i class="fa-solid fa-ticket"></i> Continue with Guest Pass
+      </button>
+
+      <p class="auth-footer-note">
+        Your watchlist and preferences are saved locally in your browser.
+      </p>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

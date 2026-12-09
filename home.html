@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FRAME — Curated Cinema & Movie Discovery</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Dark Cinematic Loading Screen -->
+  <div id="preloader" class="preloader">
+    <div class="loader-content">
+      <div class="loader-frame-box"></div>
+      <h1 class="loader-logo">FRAME</h1>
+      <p class="loader-tagline">CURATING CINEMA...</p>
+    </div>
+  </div>
+
+  <!-- Toast Notifications -->
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <!-- Navigation Bar -->
+  <header id="navbar" class="navbar">
+    <div class="nav-container">
+      <a href="#home" class="brand-logo">
+        <span class="logo-bracket">[</span>FRAME<span class="logo-bracket">]</span>
+      </a>
+
+      <nav id="nav-menu" class="nav-menu">
+  <a href="#home" class="nav-link active">Home</a>
+  <a href="#discover" class="nav-link">Discover</a>
+  <a href="#genres" class="nav-link">Genres</a>
+  <a href="#watchlist" class="nav-link">
+    Watchlist <span id="watchlist-badge" class="badge">0</span>
+  </a>
+  <a href="#wishlist" class="nav-link">
+    Wishlist <span id="wishlist-badge" class="badge">0</span>
+  </a>
+</nav>
+
+      <div class="nav-actions">
+        <div class="search-wrapper">
+          <i class="fa-solid fa-magnifying-glass search-icon"></i>
+          <input
+            type="text"
+            id="nav-search-input"
+            class="search-input"
+            placeholder="Search movies..."
+            autocomplete="off"
+          />
+          <button id="clear-search-btn" class="clear-search-btn hidden" title="Clear search">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+          <div id="search-suggestions" class="search-suggestions hidden"></div>
+        </div>
+
+        <div class="user-profile-pill" title="Signed in member">
+          <i class="fa-solid fa-user-check"></i>
+          <span id="user-display-name">Guest</span>
+        </div>
+
+        <button id="logout-btn" class="btn-logout" title="Sign Out">
+          <i class="fa-solid fa-right-from-bracket"></i>
+        </button>
+
+        <button id="mobile-menu-btn" class="mobile-menu-btn" aria-label="Toggle Menu">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="home" class="hero-section">
+    <div id="hero-backdrop" class="hero-backdrop"></div>
+    <div class="hero-overlay"></div>
+
+    <div class="hero-content container">
+      <div class="hero-badge">
+        <i class="fa-solid fa-award"></i> FEATURED PREMIERE
+      </div>
+      <h1 id="hero-title" class="hero-title">Loading Featured Film...</h1>
+
+      <div class="hero-meta">
+        <span id="hero-rating" class="meta-rating">
+          <i class="fa-solid fa-star"></i> 0.0
+        </span>
+        <span class="meta-dot">•</span>
+        <span id="hero-year" class="meta-year">2026</span>
+        <span class="meta-dot">•</span>
+        <span id="hero-genres" class="meta-genres">Cinema</span>
+      </div>
+
+      <p id="hero-description" class="hero-description">
+        Preparing your curated cinema experience...
+      </p>
+
+      <div class="hero-buttons">
+        <a href="#discover" class="btn btn-gold">
+          <i class="fa-solid fa-compass"></i> Explore Movies
+        </a>
+        <button id="hero-details-btn" class="btn btn-glass">
+          <i class="fa-solid fa-circle-info"></i> Movie Details
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <main>
+    <!-- Trending Movies with Floating Left & Right Arrows on Cards -->
+    <section class="movie-section container">
+      <div class="section-header">
+        <div>
+          <span class="section-subtitle">THIS WEEK'S SPOTLIGHT</span>
+          <h2 class="section-title">Trending Movies</h2>
+        </div>
+      </div>
+
+      <div class="carousel-wrapper">
+        <button
+          type="button"
+          class="carousel-arrow left-arrow scroll-btn"
+          data-target="trending-grid"
+          data-dir="-1"
+          aria-label="Scroll Left"
+        >
+          <i class="fa-solid fa-chevron-left"></i>
+        </button>
+
+        <div id="trending-grid" class="movie-row"></div>
+
+        <button
+          type="button"
+          class="carousel-arrow right-arrow scroll-btn"
+          data-target="trending-grid"
+          data-dir="1"
+          aria-label="Scroll Right"
+        >
+          <i class="fa-solid fa-chevron-right"></i>
+        </button>
+      </div>
+    </section>
+
+    <!-- Discover & Genres -->
+    <section id="discover" class="movie-section container">
+      <div id="genres" class="section-header discover-header">
+        <div>
+          <span class="section-subtitle">CURATED CATALOGUE</span>
+          <h2 class="section-title">Discover &amp; Explore</h2>
+        </div>
+
+        <div class="sort-control">
+          <label for="sort-select"><i class="fa-solid fa-arrow-up-wide-short"></i> Sort by:</label>
+          <select id="sort-select" class="sort-select">
+            <option value="popularity">Most Popular</option>
+            <option value="rating-desc">Highest Rated</option>
+            <option value="year-desc">Newest Releases</option>
+            <option value="year-asc">Oldest Classics</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Language Filter Pills -->
+      <div id="language-filters" class="genre-pills" style="margin-bottom: 12px;">
+        <button type="button" class="lang-pill genre-pill active" data-lang="all">All Languages</button>
+        <button type="button" class="lang-pill genre-pill" data-lang="ta">Tamil Cinema</button>
+        <button type="button" class="lang-pill genre-pill" data-lang="en">Hollywood / English</button>
+      </div>
+
+      <!-- Genre Filter Pills -->
+      <div id="genre-filters" class="genre-pills">
+        <button type="button" class="genre-pill active" data-genre="all">All Genres</button>
+        <button type="button" class="genre-pill" data-genre="28">Action</button>
+        <button type="button" class="genre-pill" data-genre="878">Sci-Fi</button>
+        <button type="button" class="genre-pill" data-genre="18">Drama</button>
+        <button type="button" class="genre-pill" data-genre="53">Thriller</button>
+        <button type="button" class="genre-pill" data-genre="27">Horror</button>
+        <button type="button" class="genre-pill" data-genre="9648">Mystery</button>
+        <button type="button" class="genre-pill" data-genre="16">Animation</button>
+      </div>
+
+      <div class="discover-status-bar">
+        <p id="results-count" class="results-count">Showing all curated movies</p>
+        <button type="button" id="reset-filters-btn" class="reset-link hidden">Reset Filters</button>
+      </div>
+
+      <div id="discover-grid" class="movie-grid"></div>
+    </section>
+
+    <!-- Popular Movies -->
+    <section class="movie-section container">
+      <div class="section-header">
+        <div>
+          <span class="section-subtitle">AUDIENCE FAVORITES</span>
+          <h2 class="section-title">Popular Movies</h2>
+        </div>
+      </div>
+      <div id="popular-grid" class="movie-grid"></div>
+    </section>
+
+    <!-- Recommended For You -->
+    <section class="movie-section container">
+      <div class="section-header">
+        <div>
+          <span class="section-subtitle" id="rec-subtitle">PERSONALIZED PICKS</span>
+          <h2 class="section-title">Recommended For You</h2>
+        </div>
+      </div>
+      <div id="recommended-grid" class="movie-grid"></div>
+    </section>
+
+    <!-- Watchlist -->
+    <section id="watchlist" class="movie-section container">
+      <div class="section-header">
+        <div>
+          <span class="section-subtitle">SAVED COLLECTION</span>
+          <h2 class="section-title">My Watchlist</h2>
+        </div>
+        <button type="button" id="clear-watchlist-btn" class="btn btn-outline-danger hidden">
+          <i class="fa-solid fa-trash-can"></i> Clear All
+        </button>
+      </div>
+
+      <div id="empty-watchlist" class="empty-state">
+        <div class="empty-icon">
+          <i class="fa-regular fa-bookmark"></i>
+        </div>
+        <h3>Your Watchlist is Empty</h3>
+        <p>
+          Explore trending releases or filter by your favorite genre, then click
+          <strong>+ Watchlist</strong> on any film to save it here.
+        </p>
+        <a href="#discover" class="btn btn-gold">Browse Movies</a>
+      </div>
+
+      <div id="watchlist-grid" class="movie-grid"></div>
+    </section>
+  </main>
+  
+  <!-- Wishlist (Saved Favorites) -->
+<section id="wishlist" class="movie-section container">
+  <div class="section-header">
+    <div>
+      <span class="section-subtitle">SAVED FAVORITES</span>
+      <h2 class="section-title">My Wishlist</h2>
+    </div>
+    <button type="button" id="clear-wishlist-btn" class="btn btn-outline-danger hidden">
+      <i class="fa-solid fa-trash-can"></i> Clear All
+    </button>
+  </div>
+
+  <div id="empty-wishlist" class="empty-state">
+    <div class="empty-icon">
+      <i class="fa-regular fa-heart"></i>
+    </div>
+    <h3>Your Wishlist is Empty</h3>
+    <p>Click the <strong>Heart icon</strong> on any movie to save it to your wishlist.</p>
+  </div>
+
+  <div id="wishlist-grid" class="movie-grid"></div>
+</section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a href="#home" class="brand-logo">
+          <span class="logo-bracket">[</span>FRAME<span class="logo-bracket">]</span>
+        </a>
+        <p class="footer-about">
+          FRAME is a luxury movie discovery platform crafted for cinephiles. Explore
+          critically acclaimed Tamil and international films, filter across genres,
+          and curate your personal watchlist.
+        </p>
+      </div>
+
+      <div class="footer-links">
+        <h4>Navigation</h4>
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#discover">Discover Movies</a></li>
+          <li><a href="#genres">Browse Genres</a></li>
+          <li><a href="#watchlist">My Watchlist</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-social">
+        <h4>Connect</h4>
+        <div class="social-icons">
+          <a href="#home" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+          <a href="#home" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+          <a href="#home" aria-label="X Twitter"><i class="fa-brands fa-x-twitter"></i></a>
+          <a href="#home" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+        </div>
+        <p class="tmdb-credit">
+          Powered by TMDB API. Designed &amp; built for portfolio showcase.
+        </p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 FRAME Movie Discovery Platform. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- Movie Details Modal -->
+  <div id="movie-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-container">
+      <button type="button" id="close-modal-btn" class="modal-close-btn" aria-label="Close Modal">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+
+      <div id="modal-banner" class="modal-banner">
+        <div class="modal-banner-overlay"></div>
+      </div>
+
+      <div class="modal-body">
+        <div class="modal-poster-wrapper">
+          <img id="modal-poster" src="" alt="Movie Poster" class="modal-poster" />
+        </div>
+
+        <div class="modal-info">
+          <div class="modal-genres" id="modal-genres"></div>
+          <h2 id="modal-title" class="modal-title">Movie Title</h2>
+
+          <div class="modal-meta-row">
+            <span id="modal-rating" class="meta-rating">
+              <i class="fa-solid fa-star"></i> 8.5
+            </span>
+            <span>•</span>
+            <span id="modal-year">2026</span>
+            <span>•</span>
+            <span id="modal-duration">2h 15m</span>
+          </div>
+
+          <p id="modal-overview" class="modal-overview">
+            Movie synopsis goes here.
+          </p>
+
+          <div class="modal-credits">
+            <div class="credit-item">
+              <span class="credit-label">Director</span>
+              <span id="modal-director" class="credit-value">Loading...</span>
+            </div>
+            <div class="credit-item">
+              <span class="credit-label">Top Cast</span>
+              <span id="modal-cast" class="credit-value">Loading...</span>
+            </div>
+          </div>
+
+          <div class="modal-actions">
+            <button type="button" id="modal-watchlist-btn" class="btn btn-gold">
+              <i class="fa-solid fa-plus"></i> Add to Watchlist
+            </button>
+            <button type="button" id="modal-fav-btn" class="btn btn-glass fav-modal-btn">
+              <i class="fa-regular fa-heart"></i> Favorite
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-similar-section">
+        <h3 class="similar-heading">Similar Movies You May Like</h3>
+        <div id="modal-similar-grid" class="similar-grid"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
